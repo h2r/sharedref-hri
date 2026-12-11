@@ -74,16 +74,19 @@ To change its colour anywhere, set `color` on an ancestor.
 
 ## Organizer photos
 
-`index.html` already points at four files. Drop square images (600×600 or
-larger) into `images/organizers/` under exactly these names and they appear
-with no edit to the HTML:
+All four are in `images/organizers/`, named `lastname_firstname.jpeg`:
 
 ```
-ivy.jpg  arihant.jpg  eakta.jpg  stefanie.jpg
+he_ivy.jpeg  yadav_arihant.jpeg  jain_eakta.jpeg  tellex_stefanie.jpeg
 ```
 
-Until the files are there the cards show broken images, so add them before
-publishing.
+To replace one, keep the filename and the photo swaps in with no edit to the
+HTML. A new name means editing the matching `<img src>` in `index.html`, and
+the extension has to be there or the browser will not load it.
+
+The CSS crops each to a square, so a face near the centre survives best. Two
+of the current files are small (240×360 and 300×202) and will look soft on a
+high-resolution screen; larger versions would be worth asking for.
 
 ## Adding a speaker photo
 
