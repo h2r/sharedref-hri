@@ -354,7 +354,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- prose ---------- */
 
-.prose { max-width: 44rem; }
+.prose { max-width: 46rem; margin-inline: auto; }
 .prose p { color: var(--text-muted); }
 
 /* ---------- topics: tags ---------- */
@@ -593,3 +593,6 @@ a:hover { color: var(--accent); }
   color: var(--text-muted);
   margin: -0.9rem auto 2rem;
 }
+
+/* topics now sit inside the About section */
+.topics-label { margin-top: 2.2rem; }
