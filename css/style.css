@@ -355,7 +355,9 @@ a:hover { color: var(--accent); }
 /* ---------- prose ---------- */
 
 .prose { max-width: 46rem; margin-inline: auto; }
-.prose p { color: var(--text-muted); }
+/* body paragraphs only: .prose p would otherwise outrank .eyebrow on
+   specificity and turn the section labels grey */
+.prose p:not(.eyebrow) { color: var(--text-muted); }
 
 /* ---------- topics: tags ---------- */
 
