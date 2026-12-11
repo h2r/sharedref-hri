@@ -594,3 +594,10 @@ a:hover { color: var(--accent); }
   .hero-mark .mark { width: 4.2rem; }
   .foot-brand { align-items: flex-start; }
 }
+
+/* date and venue, in the hero rather than a strip of their own */
+.hero .hero-meta {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: -0.9rem auto 2rem;
+}
