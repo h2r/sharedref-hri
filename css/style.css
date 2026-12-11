@@ -1,0 +1,596 @@
+/* ===========================================================
+   Shared Reference in HRI — ACM/IEEE HRI 2027
+   Plain CSS, no build step. All paths relative so the site
+   works from a subdirectory (e.g. cs.brown.edu/~you/hri/).
+   =========================================================== */
+
+:root {
+  --bg:          #FFFFFF;
+  --paper:       #FAF8F6;
+  --text:        #1B1B1B;
+  --text-muted:  #55504B;
+  --text-faint:  #8A827A;
+  --border:      #E5E0DA;
+  --rule:        #D8D2CC;
+  --accent:      #96151B;
+  --accent-ink:  #6E0F14;
+  --maxw:        62rem;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #141412;
+    --paper:      #1C1C19;
+    --text:       #F0EDE8;
+    --text-muted: #B3ADA4;
+    --text-faint: #8A837A;
+    --border:     #302E2A;
+    --rule:       #3A3733;
+    --accent:     #E2787E;
+    --accent-ink: #EC959A;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:         #141412;
+  --paper:      #1C1C19;
+  --text:       #F0EDE8;
+  --text-muted: #B3ADA4;
+  --text-faint: #8A837A;
+  --border:     #302E2A;
+  --rule:       #3A3733;
+  --accent:     #E2787E;
+  --accent-ink: #EC959A;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+section { padding-block: 4rem; }
+section + section { border-top: 1px solid var(--border); }
+
+/* ---------- typography ---------- */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -0.022em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom: 0.3em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+
+/* the short crimson bar under every section heading */
+h2 + .rule {
+  width: 3.5rem;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 0 1.6rem;
+}
+
+p { margin: 0 0 1.2em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+
+.lede { font-size: 1.1rem; color: var(--text-muted); max-width: 46rem; }
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1.1rem;
+}
+
+.note { font-size: 0.875rem; color: var(--text-faint); line-height: 1.6; }
+
+/* ---------- preliminary banner ---------- */
+
+.banner {
+  background: #1C1B18;
+  color: #F2EFE9;
+  font-size: 0.85rem;
+  padding-block: 0.6rem;
+}
+.banner strong { font-weight: 600; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .banner { background: #2A2823; }
+}
+
+/* ---------- masthead ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 3px double var(--rule);
+}
+
+.site-nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+
+.site-nav .brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  margin-right: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.site-nav a:not(.brand) {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.site-nav a:not(.brand):hover { color: var(--accent); }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  padding-block: 4rem 3.5rem;
+  text-align: center;
+  isolation: isolate;
+  overflow: hidden;
+  /* a warm wash fading to the page colour, with a faint crimson bloom
+     behind the title; deliberately low-contrast so it reads as paper
+     rather than as a coloured band */
+  background:
+    radial-gradient(60% 72% at 50% 18%,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+      transparent 72%),
+    linear-gradient(to bottom, var(--paper) 0%, var(--bg) 88%);
+}
+
+/* hairline of accent along the very top, as a letterpress rule would sit */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(to right,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 30%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 70%,
+    transparent 100%);
+  z-index: 2;
+}
+
+/* ---------- circle band beneath the title ----------
+   One circle per communicating species, plus a robot. Decorative: the
+   band is aria-hidden and the page reads correctly with every tile
+   empty. Swap a .tile's contents for <img src="images/hero/dog.jpg"
+   alt=""> — see images/hero/README.md. Delete .hero-band to remove. */
+
+.hero-band {
+  display: grid;
+  gap: 0.9rem;
+  margin: 3rem auto 0;
+  max-width: 48rem;
+}
+
+/* animals above, robots below — the comparison the workshop is built on */
+.hero-band .band-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.9rem;
+}
+
+.hero-band .tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+.hero-band .tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* unifies photos shot in wildly different light into one band */
+  filter: grayscale(0.3) contrast(1.05);
+}
+
+/* placeholder styling — disappears once a tile holds an <img> */
+.hero-band .tile:not(:has(img)) {
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+}
+
+.hero-band .tile span {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  padding: 0 0.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 44rem) { .hero-band, .hero-band .band-row { gap: 0.6rem; } }
+@media (max-width: 30rem) { .hero-band, .hero-band .band-row { gap: 0.4rem; } .hero-band { margin-top: 2rem; } }
+
+.hero > .wrap { position: relative; z-index: 1; }
+
+/* the eight tiles always hold a single row — wrapping leaves a ragged
+   half-row that reads as a mistake. They simply shrink instead. */
+@media (max-width: 64rem) { .hero-band { gap: 1rem; } }
+@media (max-width: 44rem) { .hero-band { gap: 0.6rem; opacity: 0.22; } }
+@media (max-width: 30rem) { .hero-band { gap: 0.4rem; padding-inline: 0.75rem; } }
+
+.hero h1 { margin: 0 auto 0.5rem; max-width: 16em; }
+
+.hero .subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin: 0 auto 1.6rem;
+  max-width: 26em;
+}
+
+.hero .lede { margin: 0 auto 2.2rem; max-width: 36em; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 1px solid var(--accent);
+}
+.btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #FFFFFF; }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--rule);
+}
+.btn.secondary:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+
+/* ---------- facts strip ---------- */
+
+.facts {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.facts .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: 2rem;
+}
+
+.facts div {
+  padding: 1.4rem 1rem;
+  border-right: 1px solid var(--border);
+}
+.facts div:first-child { padding-left: 0; }
+.facts div:last-child { border-right: none; }
+
+.facts dt {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.35rem;
+}
+
+.facts dd {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div:nth-child(2) { border-right: none; }
+  .facts div:nth-child(3) { padding-left: 0; border-top: 1px solid var(--border); }
+  .facts div:nth-child(4) { border-top: 1px solid var(--border); }
+}
+
+/* ---------- prose ---------- */
+
+.prose { max-width: 44rem; }
+.prose p { color: var(--text-muted); }
+
+/* ---------- topics: a list, not cards ---------- */
+
+.topics {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 3rem;
+}
+
+.topics li {
+  break-inside: avoid;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.topics li strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 40rem) { .topics { columns: 1; } }
+
+/* ---------- dates table ---------- */
+
+.dates {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.8rem;
+  font-size: 0.95rem;
+}
+
+.dates th, .dates td {
+  text-align: left;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.dates th {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-weight: 600;
+  border-bottom-color: var(--rule);
+}
+
+.dates td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+/* ---------- schedule ---------- */
+
+.schedule { margin-top: 1.8rem; }
+
+.slot {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border);
+}
+.slot:last-child { border-bottom: 1px solid var(--border); }
+
+.slot time {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  padding-top: 0.3rem;
+}
+
+.slot .kind {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.slot .title { font-family: var(--font-display); font-size: 1.2rem; }
+.slot .who { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem; }
+
+.slot.break { background: var(--paper); }
+.slot.break .kind { color: var(--text-faint); }
+.slot.break time { padding-left: 0; }
+
+/* ---------- people ---------- */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 2rem;
+  margin-top: 1.8rem;
+}
+
+/* organizers: one row across, folding to 2 then 1 on narrower screens */
+.people.wide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 54rem) { .people.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .people.wide { grid-template-columns: 1fr; } }
+
+.person img,
+.person .placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.person .placeholder {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-faint);
+}
+
+.people.wide .person .placeholder { aspect-ratio: 1 / 1; font-size: 1.3rem; }
+
+.person h3 { margin: 0 0 0.1rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.person .affil { font-size: 0.85rem; color: var(--text-faint); margin: 0 0 0.5rem; }
+.person .talk { font-family: var(--font-display); font-size: 0.98rem; font-style: italic; color: var(--text-muted); margin: 0; }
+.person .bio { font-size: 0.875rem; line-height: 1.6; color: var(--text-muted); margin: 0.4rem 0 0; }
+.person .email { font-size: 0.82rem; margin: 0.5rem 0 0; word-break: break-word; }
+
+.person .tentative {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- callout ---------- */
+
+.callout {
+  background: var(--paper);
+  border-left: 2px solid var(--accent);
+  padding: 1.2rem 1.4rem;
+  margin: 1.8rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+.callout strong { font-weight: 600; color: var(--text); }
+
+/* placeholders still to fill in */
+.todo {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0 0.3em;
+  box-decoration-break: clone;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 3px double var(--rule);
+  background: var(--paper);
+  padding-block: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.site-footer p { margin-bottom: 0.6rem; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 34rem) {
+  .wrap { padding-inline: 1.25rem; }
+  .facts .wrap { padding-inline: 1.25rem; }
+  .slot { grid-template-columns: 1fr; gap: 0.35rem; }
+  .slot time { padding-top: 0; }
+  section { padding-block: 2.75rem; }
+  .hero { padding-block: 3.25rem 2.5rem; }
+  .btn { padding: 0.8rem 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- the mark ----------
+   Inline SVG so it inherits colour: currentColor follows the surrounding
+   text, and the mouths are filled with --bg so they knock out correctly
+   in dark mode. images/logo.svg and images/favicon.svg are the standalone
+   copies, with fixed colours, for use outside the page. */
+
+.mark {
+  display: block;
+  flex: none;
+  color: var(--accent);
+  overflow: visible;
+}
+
+.site-nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-nav .brand .mark { width: 2.1rem; height: auto; }
+
+.hero-mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.hero-mark .mark { width: 5.5rem; height: auto; }
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.foot-brand .mark { width: 2.4rem; height: auto; }
+
+@media (max-width: 34rem) {
+  .site-nav .brand .mark { width: 1.7rem; }
+  .hero-mark .mark { width: 4.2rem; }
+  .foot-brand { align-items: flex-start; }
+}
