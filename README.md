@@ -43,7 +43,10 @@ grep -n 'class="todo"\|TODO@brown.edu' index.html
 
 Currently outstanding:
 
-- **Submission deadlines** — the first three rows of the Important Dates table
+- **Submission format** — length and formatting are deliberately unstated while
+  OpenReview is being considered; the 4-page extended abstract wording is in
+  the git history if you go back to it
+- **Submission deadlines** — notification and camera-ready rows of the dates table
 - **Invited speakers II and III** — schedule and speakers grid. Kate Darling
   (Robotics and AI Institute) is the tentative candidate for talk II but is
   deliberately not named on the page until confirmed
