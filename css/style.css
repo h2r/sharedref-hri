@@ -357,35 +357,27 @@ a:hover { color: var(--accent); }
 .prose { max-width: 44rem; }
 .prose p { color: var(--text-muted); }
 
-/* ---------- topics: a list, not cards ---------- */
+/* ---------- topics: tags ---------- */
 
 .topics {
   list-style: none;
-  margin: 1.6rem 0 0;
+  margin: 1.4rem 0 0;
   padding: 0;
-  columns: 2;
-  column-gap: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .topics li {
-  break-inside: avoid;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 0.42rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
   color: var(--text-muted);
 }
 
-.topics li strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.15rem;
-}
-
-@media (max-width: 40rem) { .topics { columns: 1; } }
+.topics li strong { font-weight: 500; color: var(--text); }
 
 /* ---------- dates table ---------- */
 
