@@ -72,16 +72,29 @@ the hairlines and alpha overlap of the full mark turn to mud below about 24px.
 
 To change its colour anywhere, set `color` on an ancestor.
 
-## Adding a photo
+## Organizer photos
 
-Drop a square image (600×600 or larger) into `images/speakers/`, then swap the
-placeholder block for an `img`:
+`index.html` already points at four files. Drop square images (600×600 or
+larger) into `images/organizers/` under exactly these names and they appear
+with no edit to the HTML:
+
+```
+ivy.jpg  arihant.jpg  eakta.jpg  stefanie.jpg
+```
+
+Until the files are there the cards show broken images, so add them before
+publishing.
+
+## Adding a speaker photo
+
+Speakers are all TBA. When one is confirmed, drop a square image into
+`images/speakers/` and swap the placeholder block for an `img`:
 
 ```html
 <!-- before -->
-<div class="placeholder" role="img" aria-label="Photo of … pending">DB</div>
+<div class="placeholder" role="img" aria-label="Speaker to be announced">?</div>
 <!-- after -->
-<img src="images/speakers/buchsbaum.jpg" alt="Daphna Buchsbaum">
+<img src="images/speakers/name.jpg" alt="Speaker name">
 ```
 
 ## Adding a schedule slot
