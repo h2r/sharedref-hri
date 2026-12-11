@@ -21,7 +21,7 @@ images/hero/        the twelve circle photos, with ATTRIBUTIONS.md
 ```
 
 All paths in the HTML are **relative**, so the site works from a subdirectory
-such as `/srhri/` without edits.
+such as `/sharedref-hri/` without edits.
 
 ## Status
 
@@ -110,7 +110,7 @@ bold line, `who` the grey line underneath.
 
 The site is served by GitHub Pages from this repository:
 
-**https://h2r.github.io/srhri/**
+**https://h2r.github.io/sharedref-hri/**
 
 To publish a change, commit and push to `main`. Pages rebuilds in a minute or
 two; there is no build step and nothing else to run.
