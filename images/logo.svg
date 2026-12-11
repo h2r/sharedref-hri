@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="240" height="200" role="img" aria-label="Shared Reference in HRI">
-  <title>Shared Reference in HRI</title>
-  <!-- Two cones, no contour. Each path runs apex -> tangent point -> far arc
-       of its mouth -> tangent point, so the mouth is part of the body. The
-       crossing reads as the darker region where the two overlap. -->
-  <path d="M 92 14 L 59.24 72.83 A 22 8.5 -18 1 1 21.62 75.63 Z" fill="#96151B" fill-opacity="0.36"/>
-  <path d="M 28 14 L 60.76 72.83 A 22 8.5 18 1 0 98.38 75.63 Z" fill="#96151B" fill-opacity="0.36"/>
-</svg>

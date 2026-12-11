@@ -14,7 +14,7 @@
   --rule:        #D8D2CC;
   --accent:      #96151B;
   --accent-ink:  #6E0F14;
-  --maxw:        62rem;
+  --maxw:        54rem;
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body:    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -354,7 +354,6 @@ a:hover { color: var(--accent); }
 
 /* ---------- prose ---------- */
 
-.prose { max-width: 46rem; margin-inline: auto; }
 /* body paragraphs only: .prose p would otherwise outrank .eyebrow on
    specificity and turn the section labels grey */
 .prose p:not(.eyebrow) { color: var(--text-muted); }
@@ -546,47 +545,52 @@ a:hover { color: var(--accent); }
   * { transition: none !important; }
 }
 
-/* ---------- the mark ----------
-   Inline SVG so it inherits colour: currentColor follows the surrounding
-   text, and the mouths are filled with --bg so they knock out correctly
-   in dark mode. images/logo.svg and images/favicon.svg are the standalone
-   copies, with fixed colours, for use outside the page. */
+/* ---------- callout ---------- */
 
-.mark {
-  display: block;
-  flex: none;
-  color: var(--accent);
-  overflow: visible;
+.callout {
+  background: var(--paper);
+  border-left: 2px solid var(--accent);
+  padding: 1.2rem 1.4rem;
+  margin: 1.8rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+.callout strong { font-weight: 600; color: var(--text); }
+
+/* placeholders still to fill in */
+.todo {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0 0.3em;
+  box-decoration-break: clone;
 }
 
-.site-nav .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 3px double var(--rule);
+  background: var(--paper);
+  padding-block: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
+.site-footer p { margin-bottom: 0.6rem; }
 
-.site-nav .brand .mark { width: 2.1rem; height: auto; }
-
-.hero-mark {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.6rem;
-}
-
-.hero-mark .mark { width: 5.5rem; height: auto; }
-
-.foot-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.foot-brand .mark { width: 2.4rem; height: auto; }
+/* ---------- small screens ---------- */
 
 @media (max-width: 34rem) {
-  .site-nav .brand .mark { width: 1.7rem; }
-  .hero-mark .mark { width: 4.2rem; }
-  .foot-brand { align-items: flex-start; }
+  .wrap { padding-inline: 1.25rem; }
+  .facts .wrap { padding-inline: 1.25rem; }
+  .slot { grid-template-columns: 1fr; gap: 0.35rem; }
+  .slot time { padding-top: 0; }
+  section { padding-block: 2.75rem; }
+  .hero { padding-block: 3.25rem 2.5rem; }
+  .btn { padding: 0.8rem 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 
 /* date and venue, in the hero rather than a strip of their own */
