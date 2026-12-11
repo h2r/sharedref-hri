@@ -16,12 +16,12 @@ images/logo.svg     the mark, standalone, fixed colours
 images/favicon.svg  simplified mark for the browser tab
 images/speakers/    square speaker photos
 images/organizers/  square organizer photos
-deploy.sh           rsync the site to Brown web space
-.nojekyll           only matters if you ever mirror this on GitHub Pages
+images/hero/        the twelve circle photos, with ATTRIBUTIONS.md
+.nojekyll           tells GitHub Pages to serve the files as they are
 ```
 
 All paths in the HTML are **relative**, so the site works from a subdirectory
-(e.g. `cs.brown.edu/~you/hri-workshop/`) without edits.
+such as `/srhri/` without edits.
 
 ## Status
 
@@ -90,20 +90,19 @@ Copy any `.slot` block. Add `class="slot break"` for breaks and poster sessions
 to get the sunken background. `kind` is the small uppercase label, `title` the
 bold line, `who` the grey line underneath.
 
-## Deploying to Brown
+## Hosting
 
-Set your login and target directory at the top of `deploy.sh`, then:
+The site is served by GitHub Pages from this repository:
+
+**https://h2r.github.io/srhri/**
+
+To publish a change, commit and push to `main`. Pages rebuilds in a minute or
+two; there is no build step and nothing else to run.
 
 ```bash
-./deploy.sh
+git add -A && git commit -m "..." && git push
 ```
 
-It is a plain `rsync -avz --delete` over SSH, so it mirrors the local folder to
-the server and removes files you have deleted locally. Run `./deploy.sh --dry-run`
-first to see what it would change.
-
-Brown CS accounts typically serve files from `~/public_html` on the department
-filesystem; confirm the exact host and public URL with CS technical staff before
-the first deploy, since departments differ. If the workshop is going on a
-Brown WordPress site (`sites.brown.edu`) instead, this repo is still useful as
-the content source but `deploy.sh` will not apply.
+If Pages is not on yet: repository **Settings → Pages**, set *Source* to
+**Deploy from a branch**, branch `main`, folder `/ (root)`, then Save. The
+repository has to be public for Pages to work on a free plan.
