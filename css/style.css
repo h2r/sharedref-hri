@@ -212,20 +212,24 @@ a:hover { color: var(--accent); }
    alt=""> — see images/hero/README.md. Delete .hero-band to remove. */
 
 .hero-band {
+  /* the longest row sets the circle size; shorter rows centre under it */
+  --band-gap: 0.9rem;
+  --band-cols: 6;
   display: grid;
-  gap: 0.9rem;
+  gap: var(--band-gap);
   margin: 3rem auto 0;
   max-width: 48rem;
 }
 
 /* animals above, robots below — the comparison the workshop is built on */
 .hero-band .band-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.9rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--band-gap);
 }
 
 .hero-band .tile {
+  flex: 0 0 calc((100% - (var(--band-cols) - 1) * var(--band-gap)) / var(--band-cols));
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
@@ -261,16 +265,16 @@ a:hover { color: var(--accent); }
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 44rem) { .hero-band, .hero-band .band-row { gap: 0.6rem; } }
-@media (max-width: 30rem) { .hero-band, .hero-band .band-row { gap: 0.4rem; } .hero-band { margin-top: 2rem; } }
+@media (max-width: 44rem) { .hero-band { --band-gap: 0.6rem; } }
+@media (max-width: 30rem) { .hero-band { --band-gap: 0.4rem; margin-top: 2rem; } }
 
 .hero > .wrap { position: relative; z-index: 1; }
 
 /* the eight tiles always hold a single row — wrapping leaves a ragged
    half-row that reads as a mistake. They simply shrink instead. */
-@media (max-width: 64rem) { .hero-band { gap: 1rem; } }
-@media (max-width: 44rem) { .hero-band { gap: 0.6rem; opacity: 0.22; } }
-@media (max-width: 30rem) { .hero-band { gap: 0.4rem; padding-inline: 0.75rem; } }
+@media (max-width: 64rem) { .hero-band { --band-gap: 0.8rem; } }
+@media (max-width: 44rem) { .hero-band { --band-gap: 0.6rem; opacity: 0.22; } }
+@media (max-width: 30rem) { .hero-band { --band-gap: 0.4rem; padding-inline: 0.75rem; } }
 
 .hero h1 { margin: 0 auto 0.5rem; max-width: 16em; }
 
@@ -407,6 +411,10 @@ a:hover { color: var(--accent); }
 
 .dates td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); }
 
+/* the submission deadline is the one date people come to this table for */
+.dates tr.key td,
+.dates tr.key td:first-child { color: var(--accent); font-weight: 600; }
+
 /* ---------- schedule ---------- */
 
 .schedule { margin-top: 1.8rem; }
@@ -424,7 +432,7 @@ a:hover { color: var(--accent); }
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-faint);
-  padding-top: 0.3rem;
+  align-self: center;
 }
 
 .slot .kind {
@@ -437,7 +445,7 @@ a:hover { color: var(--accent); }
   margin-bottom: 0.3rem;
 }
 
-.slot .title { font-family: var(--font-display); font-size: 1.2rem; }
+.slot .title { font-family: var(--font-display); font-size: 1.2rem; align-self: center; }
 .slot .who { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem; }
 
 .slot.break { background: var(--paper); }
